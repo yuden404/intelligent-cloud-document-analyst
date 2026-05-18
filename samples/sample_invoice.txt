@@ -1,0 +1,11 @@
+Invoice #1042
+Date: May 17, 2026
+
+From: Acme Corp
+To: TechStart Ltd
+
+Item: Software License Renewal
+Amount: $4,500.00
+
+Payment due within 30 days.
+Please contact billing@acmecorp.com for questions.

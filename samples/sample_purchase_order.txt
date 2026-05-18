@@ -1,0 +1,15 @@
+Purchase Order #PO-2026-089
+Date: May 17, 2026
+
+From: TechStart Ltd
+To: Office Supply Co.
+
+Items:
+- 10x Laptop Dell XPS 15 @ $1,200 each = $12,000
+- 5x External Monitor 27" @ $350 each = $1,750
+- 20x Keyboard + Mouse combo @ $80 each = $1,600
+
+Total Amount: $15,350
+Payment terms: Net 30
+
+Approved by: Rachel Green (Procurement Manager)

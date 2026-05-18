@@ -1,0 +1,31 @@
+Meeting Notes — Product Roadmap Review
+Date: May 12, 2026
+Location: Acme Corp HQ, Tel Aviv
+Attendees: Michael Torres, Lisa Wang, James Patel (GlobalTech), Anna Shapiro
+
+Agenda:
+1. Q2 product roadmap review
+2. Feature prioritization for H2 2026
+3. Partnership update with GlobalTech
+
+Discussion Summary:
+
+Michael Torres opened the meeting by reviewing the Q2 roadmap progress.
+The team agreed that the mobile app redesign should be prioritized for June release.
+
+Lisa Wang presented user research findings:
+- Customer retention improved significantly after the March update
+- Top requested feature: dark mode and offline support
+- Accessibility improvements are needed before the next major release
+
+James Patel from GlobalTech shared integration timeline:
+- API documentation to be finalized by May 20, 2026
+- Beta testing planned for early June
+- Public launch tentatively set for July 2026
+
+Action Items:
+- Anna Shapiro to coordinate with design team on mobile app mockups by May 19
+- Michael Torres to follow up with GlobalTech on API specs
+- Lisa Wang to share full user research report with the team
+
+Next meeting: May 26, 2026 at 10:00 AM

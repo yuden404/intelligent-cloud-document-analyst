@@ -1,0 +1,12 @@
+Service Agreement Contract
+Date: May 17, 2026
+
+Between: GlobalTech Solutions Ltd. and DataFlow Inc.
+
+Terms:
+- Duration: 12 months starting June 1, 2026
+- Monthly payment: $8,000
+- Services: Software development and maintenance
+
+Parties agree to maintain confidentiality of all shared information.
+Signed by: John Smith (CEO, GlobalTech) and Sarah Cohen (CFO, DataFlow)

@@ -1,0 +1,1112 @@
+{
+  "name": "Intelligent Cloud Document Analyst",
+  "nodes": [
+    {
+      "parameters": {
+        "triggerOn": "folder",
+        "path": "/Users/yehudarokach/Desktop/ai course/document_analyst/incoming_docs",
+        "events": [
+          "add"
+        ],
+        "options": {}
+      },
+      "type": "n8n-nodes-base.localFileTrigger",
+      "typeVersion": 1,
+      "position": [
+        -752,
+        256
+      ],
+      "id": "db5cf55d-582c-4ad8-95ac-8de61adac93e",
+      "name": "Local File Trigger",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1q08Lpx_khxVVYpHtpb63xwKcXdkJYP1EQrwERJC0PhI",
+          "mode": "list",
+          "cachedResultName": "Storage Layer",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1q08Lpx_khxVVYpHtpb63xwKcXdkJYP1EQrwERJC0PhI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1q08Lpx_khxVVYpHtpb63xwKcXdkJYP1EQrwERJC0PhI/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "document_id",
+              "displayName": "document_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "processed_at",
+              "displayName": "processed_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "department",
+              "displayName": "department",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "sensitivity",
+              "displayName": "sensitivity",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "routing_tag",
+              "displayName": "routing_tag",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "classification",
+              "displayName": "classification",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "sentiment",
+              "displayName": "sentiment",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "confidence_score",
+              "displayName": "confidence_score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "summary",
+              "displayName": "summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "action_items",
+              "displayName": "action_items",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "entities",
+              "displayName": "entities",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "file_name",
+              "displayName": "file_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "file_type",
+              "displayName": "file_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1072,
+        304
+      ],
+      "id": "0ecbaa49-b4c6-4a05-affb-084f4a59e28e",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "BW9vwOSBaKTSVQEu",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "328e4184-1bb7-4384-a872-6016485ad2ab",
+              "name": "file_name",
+              "value": "={{ $('Local File Trigger').item.json.path.split('/').pop() }}",
+              "type": "string"
+            },
+            {
+              "id": "23b1992b-7256-4ad9-ab8a-9b66f66ce7b2",
+              "name": "file_type",
+              "value": "={{ $('Local File Trigger').item.json.path.split('.').pop() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        912,
+        304
+      ],
+      "id": "36f56fc4-0521-440a-90ab-ae0fcc7c0954",
+      "name": "add file info"
+    },
+    {
+      "parameters": {
+        "operation": "toJson",
+        "options": {
+          "fileName": "={{ $json.document_id }}"
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1056,
+        624
+      ],
+      "id": "7e8c6f4d-3290-40d6-bc60-85f4ab8f2021",
+      "name": "Convert to File"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        768,
+        608
+      ],
+      "id": "efccd4c1-4b41-450e-ab8b-4a74b3a66622",
+      "name": "No Operation, do nothing"
+    },
+    {
+      "parameters": {
+        "mode": "expression",
+        "numberOutputs": 3,
+        "output": "={{ { txt: 0, pdf: 1, docx: 2 }[$json.path.split('.').pop().toLowerCase()] || 0 }}\n"
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -464,
+        240
+      ],
+      "id": "86fe7804-5d99-45d0-b93f-d75d279369f7",
+      "name": "Switch file type"
+    },
+    {
+      "parameters": {
+        "command": "=python3 -c 'import sys, fitz; doc=fitz.open(sys.argv[1]); print(\"\\n\".join(page.get_text() for page in doc).strip())' \"{{ $json.path }}\""
+      },
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        -32,
+        496
+      ],
+      "id": "fc2eafee-8339-41a6-adfa-1c807a968675",
+      "name": "extract pdf text"
+    },
+    {
+      "parameters": {
+        "command": "=python3 -c 'import sys; print(open(sys.argv[1], encoding=\"utf-8\").read().strip())' \"{{ $json.path }}\""
+      },
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        -32,
+        336
+      ],
+      "id": "45c0bb4c-aa46-4058-84b7-508adadf3cd9",
+      "name": "extract txt text"
+    },
+    {
+      "parameters": {
+        "command": "=python3 -c 'import sys; from docx import Document; doc=Document(sys.argv[1]); print(\"\\n\".join(p.text for p in doc.paragraphs if p.text.strip()))' \"{{ $json.path }}\"\n"
+      },
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        -32,
+        656
+      ],
+      "id": "45680efd-b857-4110-9420-daa1104d4b4c",
+      "name": "extract docx text"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"contents\": [{\n    \"parts\": [{\n      \"text\": {{ JSON.stringify(\"You are a document intelligence assistant. Analyze the following document using BOTH the extracted text and the visual analysis extracted from embedded PDF images.\\n\\nReturn ONLY a valid JSON object with these exact fields:\\n{\\\"summary\\\": \\\"2-3 sentence summary of the document, including relevant visual findings if present\\\", \\\"classification\\\": \\\"one of: [invoice, contract, report, other]\\\", \\\"sentiment\\\": \\\"one of: [positive, neutral, negative]\\\", \\\"entities\\\": {\\\"people\\\": [], \\\"organizations\\\": [], \\\"dates\\\": [], \\\"amounts\\\": []}, \\\"action_items\\\": [], \\\"is_business_document\\\": true}\\n\\nSet \\\"is_business_document\\\" to true ONLY if the document itself is a real business transaction or business communication, such as an invoice, contract, purchase order, financial report, vendor agreement, business letter, signed agreement, payment document, or operational business report.\\n\\nSet it to false for assignment instructions, course projects, homework specifications, technical architecture diagrams, workflow diagrams, documentation about how to build a system, tutorials, personal notes, academic papers, or meta-documents describing this project.\\n\\nImportant:\\n- A diagram or flowchart is NOT enough to make a document business-related.\\n- If the document describes the Document Analyst project, n8n workflow, Gemini API setup, or system architecture, set is_business_document to false.\\n- Use visual analysis only as supporting evidence. Do not override non-business text content just because the image contains a flowchart.\\n\\nRules:\\n- Use the extracted text as the primary source.\\n- Use the visual analysis to enrich the summary, entities, classification, and action items when it provides additional business information.\\n- If visual analysis mentions signatures, stamps, tables, charts, logos, amounts, dates, organizations, or sensitive visual information, include that information when relevant.\\n- Do not invent missing values. Use empty arrays when unsure.\\n\\nExtracted text:\\n\" + $json.data + \"\\n\\nVisual analysis:\\n\" + JSON.stringify($json.vision_result)) }}\n    }]\n  }],\n  \"generationConfig\": {\n    \"temperature\": 0.2,\n    \"responseMimeType\": \"application/json\"\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        512,
+        112
+      ],
+      "id": "9337aadc-7705-4533-939c-6336bc25086c",
+      "name": "Gemini document assistant",
+      "retryOnFail": true,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "fhVxh3jBwjswpgFX",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "d65b9ca0-818c-4178-a849-c1000aaa611a",
+              "leftValue": "={{ $json.gemini_result.is_business_document }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        592,
+        416
+      ],
+      "id": "7b9c7ad7-f823-4b31-a5a9-512d99e18e74",
+      "name": "is business document"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/enrich",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"classification\": \"{{ $json.gemini_result.classification }}\",\n  \"sentiment\": \"{{ $json.gemini_result.sentiment }}\",\n  \"entities\": {{ JSON.stringify($json.gemini_result.entities) }},\n  \"summary\": {{ JSON.stringify($json.gemini_result.summary) }},\n  \"action_items\": {{ JSON.stringify($json.gemini_result.action_items) }}\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        752,
+        304
+      ],
+      "id": "553d9ef6-1210-423e-8b66-9816b456d3a8",
+      "name": "add metadata"
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "=/Users/yehudarokach/Desktop/ai course/document_analyst/output_docs/{{ $('add file info').item.json.document_id }}.json",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        1296,
+        736
+      ],
+      "id": "1149adb6-a570-4328-99c7-de678f824853",
+      "name": "save to output"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "34783dbb-73ec-449e-9bc6-d672b62d3880",
+              "leftValue": "={{ $json.sensitivity }}",
+              "rightValue": "confidential",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1232,
+        208
+      ],
+      "id": "44d8fac9-920f-433c-8f1d-cf766151b7b0",
+      "name": "is sensitive"
+    },
+    {
+      "parameters": {
+        "sendTo": "yehuda.rokach@gmail.com",
+        "subject": "=🚨 CONFIDENTIAL ALERT: {{ $json.file_name }}",
+        "message": "=<h2 style=\"color:red;\">⚠️ CONFIDENTIAL DOCUMENT DETECTED</h2>\n<p><b>File:</b> {{ $json.file_name }}</p>\n<p><b>Classification:</b> {{ $json.classification }}</p>\n<p><b>Department:</b> {{ $json.department }}</p>\n<p><b>Sensitivity:</b> <span style=\"color:red;\"><b>{{ $json.sensitivity }}</b></span></p>\n<p><b>Routing Tag:</b> {{ $json.routing_tag }}</p>\n<h3>Summary</h3>\n<p>{{ $json.summary }}</p>\n<h3>Action Items</h3>\n<p>{{ $json.action_items }}</p>\n<hr>\n<p><i>🤖 Sent automatically by n8n + Gemini Document Analyst</i></p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1440,
+        128
+      ],
+      "id": "003babea-e614-4e55-adab-d606b1c567e0",
+      "name": "Send sensitivity email",
+      "webhookId": "ad79dd50-9dee-4803-a027-61030e0ac15a",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "yKfmBKFgORPWy7IL",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "yehuda.rokach@gmail.com",
+        "subject": "=[{{ $json.classification }}] New document processed: {{ $json.file_name }}",
+        "message": "=<h2>Document Processed</h2>\n<p><b>File:</b> {{ $json.file_name }}</p>\n<p><b>Classification:</b> {{ $json.classification }}</p>\n<p><b>Sentiment:</b> {{ $json.sentiment }}</p>\n<p><b>Department:</b> {{ $json.department }}</p>\n<p><b>Sensitivity:</b> {{ $json.sensitivity }}</p>\n<p><b>Routing Tag:</b> {{ $json.routing_tag }}</p>\n<p><b>Confidence Score:</b> {{ $json.confidence_score }}</p>\n<h3>Summary</h3>\n<p>{{ $json.summary }}</p>\n<h3>Action Items</h3>\n<p>{{ $json.action_items }}</p>\n<hr>\n<p><i>Sent automatically by n8n + Gemini Document Analyst</i></p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1440,
+        304
+      ],
+      "id": "7935f8fe-da13-431d-bb98-6f70cd01c8cd",
+      "name": "Send regular email",
+      "webhookId": "a94e9552-b727-4287-adcc-2be44d188b22",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "yKfmBKFgORPWy7IL",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "54bc52f6-5822-4fd8-9c1f-4570159cab4e",
+              "name": "gemini_result",
+              "value": "={{ JSON.parse($json.candidates[0].content.parts[0].text) }}",
+              "type": "object"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        448,
+        384
+      ],
+      "id": "2820c9bc-1679-45f9-bafa-cdaacee09ba5",
+      "name": "string2object"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bcd000a8-c84d-4433-ab0e-c48050cfcd2a",
+              "name": "markdown_text",
+              "value": "=# Document Analysis Report\n\n**File:** {{ $('add file info').item.json.file_name }}\n**File Type:** {{ $('add file info').item.json.file_type }}\n**Processed At:** {{ $('add file info').item.json.processed_at }}\n**Document ID:** {{ $('add file info').item.json.document_id }}\n\n## Classification\n\n- **Classification:** {{ $('add file info').item.json.classification }}\n- **Department:** {{ $('add file info').item.json.department }}\n- **Sensitivity:** {{ $('add file info').item.json.sensitivity }}\n- **Routing Tag:** {{ $('add file info').item.json.routing_tag }}\n\n## AI Analysis\n\n- **Sentiment:** {{ $('add file info').item.json.sentiment }}\n- **Confidence Score:** {{ $('add file info').item.json.confidence_score }}\n\n## Summary\n\n{{ $('add file info').item.json.summary }}\n\n## Action Items\n\n{{ $('add file info').item.json.action_items }}\n\n## Keywords\n\n{{ $('add file info').item.json.keywords }}\n\n---\nGenerated automatically by n8n + Gemini Document Analyst.",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1232,
+        512
+      ],
+      "id": "a513cc82-89c8-4352-99b2-ac85dac946b2",
+      "name": "build md"
+    },
+    {
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "markdown_text",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1440,
+        512
+      ],
+      "id": "9d91deed-bad8-45ff-bfa4-b4cdcae4f6bf",
+      "name": "Convert to text file"
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "=/Users/yehudarokach/Desktop/ai course/document_analyst/output_docs/{{ $('add file info').item.json.document_id }}.md",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        1648,
+        512
+      ],
+      "id": "81625094-7bb7-43fd-ab3a-c037616f42c6",
+      "name": "Read/Write Files from Disk"
+    },
+    {
+      "parameters": {
+        "command": "=python3 - \"{{ $json.path }}\" <<'PY'\nimport sys\nimport json\nimport base64\nimport fitz\n\npdf_path = sys.argv[1]\ndoc = fitz.open(pdf_path)\n\nimages = []\nseen_xrefs = set()\n\nfor page_number, page in enumerate(doc, start=1):\n    for image_info in page.get_images(full=True):\n        xref = image_info[0]\n\n        if xref in seen_xrefs:\n            continue\n\n        seen_xrefs.add(xref)\n        extracted = doc.extract_image(xref)\n\n        image_bytes = extracted[\"image\"]\n        extension = extracted.get(\"ext\", \"png\").lower()\n\n        mime_type = {\n            \"jpg\": \"image/jpeg\",\n            \"jpeg\": \"image/jpeg\",\n            \"png\": \"image/png\",\n            \"webp\": \"image/webp\",\n        }.get(extension, f\"image/{extension}\")\n\n        images.append({\n            \"page\": page_number,\n            \"mime_type\": mime_type,\n            \"data\": base64.b64encode(image_bytes).decode(\"utf-8\"),\n        })\n\nprint(json.dumps({\n    \"has_images\": len(images) > 0,\n    \"image_count\": len(images),\n    \"images\": images[:3]\n}))\nPY"
+      },
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        -320,
+        32
+      ],
+      "id": "0b2aeb68-9527-4a69-a99b-9d5ac1a24b8a",
+      "name": "extract image"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "49dea9b5-2cdc-4721-bfea-370d247c9994",
+              "name": "image_result",
+              "value": "={{ JSON.parse($json.stdout) }}",
+              "type": "object"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -144,
+        -112
+      ],
+      "id": "16dbeda8-2252-4412-bfe6-fb17243bc7d7",
+      "name": "parse image result"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "0c46ec8e-b7fb-4f13-bba7-8db71e82465c",
+              "leftValue": "={{ $json.image_result.has_images }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        32,
+        -160
+      ],
+      "id": "23c9a7d7-5a54-44ee-a272-d96d8e78a62c",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"contents\": [{\n    \"parts\": [\n      {\n        \"text\": \"You are a business document vision analyst.\\n\\nAnalyze the embedded image extracted from a business document. Focus only on visual information that may not appear in the extracted text.\\n\\nReturn ONLY a valid JSON object with these exact fields:\\n{\\\"visual_summary\\\": \\\"1-2 sentence description of the image\\\", \\\"visual_type\\\": \\\"one of: [signature, stamp, logo, chart, table, scanned_text, diagram, photo, other]\\\", \\\"visual_entities\\\": {\\\"people\\\": [], \\\"organizations\\\": [], \\\"dates\\\": [], \\\"amounts\\\": []}, \\\"visual_action_items\\\": [], \\\"contains_chart_or_table\\\": false, \\\"contains_signature_or_stamp\\\": false, \\\"contains_sensitive_visual_info\\\": false, \\\"business_relevance\\\": \\\"one of: [high, medium, low, none]\\\", \\\"should_affect_metadata\\\": false}\\n\\nRules:\\n- If the image contains a signature, stamp, company logo, chart, table, invoice scan, contract page, or financial information, set business_relevance to high or medium.\\n- If the image is decorative or irrelevant, set business_relevance to low or none.\\n- If visual information suggests confidentiality, payments, financial data, personal signatures, or legal approval, set contains_sensitive_visual_info to true.\\n- Do not invent values. Use empty arrays when unsure.\"\n      },\n      {\n        \"inline_data\": {\n          \"mime_type\": \"{{ $json.image_result.images[0].mime_type }}\",\n          \"data\": \"{{ $json.image_result.images[0].data }}\"\n        }\n      }\n    ]\n  }],\n  \"generationConfig\": {\n    \"temperature\": 0.2,\n    \"responseMimeType\": \"application/json\"\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        208,
+        -208
+      ],
+      "id": "10270a44-004b-4744-9fcc-1335c9f35cf6",
+      "name": "Gemini Vision",
+      "retryOnFail": true,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "fhVxh3jBwjswpgFX",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "904665e9-b50e-4a52-829a-a1e2881f6541",
+              "name": "vision_result",
+              "value": "={{ JSON.parse($json.candidates[0].content.parts[0].text) }}",
+              "type": "object"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        416,
+        -288
+      ],
+      "id": "b7d7f670-9d8d-4d52-a5ae-ff294a012311",
+      "name": "vision result"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        272,
+        32
+      ],
+      "id": "e895b682-6c3f-4329-a819-ac5ff597090e",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1a8094c9-2e03-40b2-9b00-2484e211dcfb",
+              "name": "data",
+              "value": "={{ $json.stdout }}\n",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        304
+      ],
+      "id": "0dbe89ff-4846-4f8b-8c23-6c6fda5d443b",
+      "name": "Edit Fields pdf"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7b15932d-33b8-48d7-9b4b-e8b78cbdc73d",
+              "name": "vision_result",
+              "value": "={   \"visual_summary\": \"\",   \"visual_type\": \"none\",   \"visual_entities\": {     \"people\": [],     \"organizations\": [],     \"dates\": [],     \"amounts\": []   },   \"visual_action_items\": [],   \"contains_chart_or_table\": false,   \"contains_signature_or_stamp\": false,   \"contains_sensitive_visual_info\": false,   \"business_relevance\": \"none\",   \"should_affect_metadata\": false }",
+              "type": "object"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        80,
+        96
+      ],
+      "id": "c035f15d-d44c-4ea9-8b45-18280fb07bf0",
+      "name": "no vision result object"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -64,
+        128
+      ],
+      "id": "4edc3deb-470c-4d1d-9ba7-0c579734e8c5",
+      "name": "do nothing"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1a8094c9-2e03-40b2-9b00-2484e211dcfb",
+              "name": "data",
+              "value": "={{ $json.stdout }}\n",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        256,
+        560
+      ],
+      "id": "8a2cad32-f486-4881-a172-a69f85d90c01",
+      "name": "Edit Fields txt and docx"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Local File Trigger": {
+      "main": [
+        [
+          {
+            "node": "Switch file type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "add file info": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "is sensitive",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "build md",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        [
+          {
+            "node": "save to output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch file type": {
+      "main": [
+        [
+          {
+            "node": "extract txt text",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "extract pdf text",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "extract image",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "extract docx text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "extract pdf text": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields pdf",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "extract txt text": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields txt and docx",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "extract docx text": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields txt and docx",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini document assistant": {
+      "main": [
+        [
+          {
+            "node": "string2object",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "is business document": {
+      "main": [
+        [
+          {
+            "node": "add metadata",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "add metadata": {
+      "main": [
+        [
+          {
+            "node": "add file info",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "is sensitive": {
+      "main": [
+        [
+          {
+            "node": "Send sensitivity email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send regular email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "string2object": {
+      "main": [
+        [
+          {
+            "node": "is business document",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "build md": {
+      "main": [
+        [
+          {
+            "node": "Convert to text file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to text file": {
+      "main": [
+        [
+          {
+            "node": "Read/Write Files from Disk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "extract image": {
+      "main": [
+        [
+          {
+            "node": "parse image result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "parse image result": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Gemini Vision",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini Vision": {
+      "main": [
+        [
+          {
+            "node": "vision result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "vision result": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields pdf": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Gemini document assistant",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "no vision result object": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "do nothing": {
+      "main": [
+        [
+          {
+            "node": "no vision result object",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields txt and docx": {
+      "main": [
+        [
+          {
+            "node": "Gemini document assistant",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "e40f8d2b-954d-4c8c-92b4-32f1e2dfff79",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b5a371df87941acfc1c34a81b286a35ce38a233a7fddf5cfcc3c94535db2c635"
+  },
+  "id": "Gu7aFDgaLmZIz2SC",
+  "tags": []
+}

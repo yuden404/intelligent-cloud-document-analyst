@@ -1,0 +1,13 @@
+ Non-Disclosure Agreement
+Date: May 17, 2026
+
+Between: InnovateTech Ltd. and ConsultPro Inc.
+
+Both parties agree to keep confidential all proprietary information shared during the collaboration period of 24 months.
+
+Key terms:
+- Confidential information includes: source code, business plans, client lists
+- Penalty for breach: $50,000
+- Governed by: Israeli law
+
+Signed: David Levi (CEO, InnovateTech) and Yael Cohen (Director, ConsultPro)
